@@ -1,0 +1,324 @@
+/* ==========================================================================
+   HARSH | MASTER PORTFOLIO STYLESHEET (V2 - Video Grid Architecture)
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+    --bg-primary: #0b0f19;
+    --bg-secondary: #131c2e;
+    --text-primary: #f1f5f9;
+    --text-secondary: #64748b;
+    --accent: #38bdf8;
+    --border: #1e293b;
+}
+
+:root[data-theme="light"] {
+    --bg-primary: #fafafa;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --accent: #0284c7;
+    --border: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+}
+
+/* --- Navigation --- */
+
+.about-section {
+    position: relative;
+    padding: 6rem 0;
+    min-height: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 3rem; 
+    align-items: center;
+    max-width: 1000px;
+}
+
+@media (min-width: 800px) {
+    .about-grid {
+        /* 1fr gives the text ALL remaining space. 
+           'auto' shrinks the image column to exactly the size of the circle,
+           shoving it to the absolute right boundary. */
+        grid-template-columns: 1fr auto; 
+        gap: 5rem; /* Increased gap to push them even further apart */
+        text-align: left; 
+        width: 100%;
+        max-width: 1100px; 
+    }
+    
+    .about-profile { 
+        margin: 0; /* Reset margins since the grid is now handling the exact spacing */
+    }
+}
+
+/* --- The Face Outside Engineering (Profile Container) --- */
+.about-profile {
+    position: relative;
+    width: clamp(180px, 25vw, 240px);
+    height: clamp(180px, 25vw, 240px);
+    margin: 0 auto; 
+}
+
+@media (min-width: 800px) {
+    .about-profile { margin: 0; }
+}
+
+/* The Glowing Circle Frame (Bottom Layer) */
+.profile-frame {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%;
+    overflow: hidden; /* Clips the inner image to a perfect circle */
+    border: 3px solid var(--accent); 
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.4); 
+    z-index: 1; 
+    background: transparent;
+}
+
+/* --- THE FIX: Perfectly Locked 1-to-1 Alignment --- */
+
+/* Base Image styling applied to BOTH images to guarantee 0 ghosting */
+.profile-image {
+    position: absolute;
+    left: 0;
+    bottom: 0; /* Anchors the flat cut of your jacket to the bottom */
+    width: 100%;
+    height: 115%; /* Makes the image 15% taller than the circle so the head breaks out */
+    object-fit: cover;
+    object-position: bottom center; /* Keeps it perfectly centered */
+}
+
+/* Inner image sits normally inside the clipping frame */
+.inner-image {
+    z-index: 1;
+}
+
+/* Pop-out image sits on top, but we slice the bottom half off! */
+.pop-out-image {
+    z-index: 2;
+    /* This mathematically hides the bottom 50% of the top image.
+       It leaves your head sticking out of the top, but reveals the perfect 
+       curve of the circle's bottom border underneath. */
+    clip-path: inset(0 0 50% 0);
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    background: rgba(11, 15, 25, 0.8);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+:root[data-theme="light"] .navbar { background: rgba(250, 250, 250, 0.8); }
+
+.nav-container { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.logo { 
+    font-weight: 700; 
+    font-size: 1.2rem; 
+    color: var(--accent); 
+    text-decoration: none; /* Prevents the link underline */
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: var(--text-primary); /* Gives it a subtle hover effect so users know it is clickable */
+}
+
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; }
+.nav-links a:hover { color: var(--text-primary); }
+
+/* --- Layout & Typography --- */
+.content-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+.section { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding: 6rem 0; }
+
+.title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.05; margin-bottom: 1rem; }
+.subtitle { font-size: clamp(1.1rem, 2.5vw, 1.75rem); color: var(--text-secondary); margin-bottom: 2rem; }
+.description { max-width: 580px; font-size: clamp(0.95rem, 1.5vw, 1.1rem); color: var(--text-secondary); }
+.section-heading { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin-bottom: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+.sub-heading { font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-primary); }
+.mt-large { margin-top: 4rem; }
+
+/* --- Buttons --- */
+.hero-actions { margin-top: 2.5rem; }
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.75rem 1.5rem; font-size: 0.9rem; font-weight: 600;
+    text-transform: uppercase; text-decoration: none; border-radius: 4px; cursor: pointer; border: none;
+}
+.btn-primary { background-color: var(--accent); color: #fff; }
+.btn-primary:hover { background-color: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.btn-outline { background-color: transparent; border: 1px solid var(--border); color: var(--text-primary); padding: 0.5rem 1rem; font-size: 0.8rem; margin-top: 1rem; }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* --- Timeline --- */
+.timeline { border-left: 2px solid var(--border); padding-left: 1.5rem; margin-left: 1rem; }
+.timeline-item { position: relative; margin-bottom: 2.5rem; }
+.timeline-item::before {
+    content: ''; position: absolute; left: -1.85rem; top: 0; width: 12px; height: 12px; border-radius: 50%;
+    background-color: var(--accent); border: 3px solid var(--bg-primary);
+}
+.timeline-date { font-size: 0.8rem; color: var(--accent); font-weight: 600; display: block; margin-bottom: 0.25rem; }
+.timeline-title { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.timeline-desc { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* --- 2-COLUMN PROJECT VIDEO GRID --- */
+.project-grid { 
+    display: grid; 
+    grid-template-columns: 1fr; /* Defaults to 1 column on mobile */
+    gap: 1.5rem; 
+}
+@media (min-width: 800px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr); /* Strictly 2 columns on desktop */
+    }
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    display: flex;
+    min-height: 280px;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+/* Base Video styling (Hidden by default) */
+.hover-video {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* Gradient overlay to ensure text readability over video */
+.card-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(11, 15, 25, 0.98) 0%, rgba(11, 15, 25, 0.4) 100%);
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Solid background covering the video until hovered */
+.card-content {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Pushes text down over the darkest part of gradient */
+    background: var(--bg-secondary);
+    transition: background 0.6s ease;
+}
+
+/* THE HOVER EFFECT: Reveal Video, Fade Background */
+.project-card:hover .hover-video,
+.project-card:hover .card-overlay {
+    opacity: 1;
+}
+.project-card:hover .card-content {
+    background: transparent;
+}
+:root[data-theme="light"] .card-overlay {
+    background: linear-gradient(to top, rgba(250, 250, 250, 0.98) 0%, rgba(250, 250, 250, 0.6) 100%);
+}
+
+.card-title { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--text-primary); transition: color 0.3s ease; }
+.project-card:hover .card-title { color: #fff; } /* Forces white on hover over video */
+:root[data-theme="light"] .project-card:hover .card-title { color: #000; }
+
+.card-text { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem; flex-grow: 1; }
+.card-tech { font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; }
+
+.expand-action { text-align: center; margin-top: 3.5rem; }
+#load-more-btn { padding: 0.6rem 2rem; letter-spacing: 0.05em; font-size: 0.85rem; }
+
+/* --- Skills Grid (Strict 2x2 Desktop Layout) --- */
+.expertise-grid { 
+    display: grid; 
+    grid-template-columns: 1fr; /* Safely stacks on mobile */
+    gap: 1.5rem; 
+}
+
+@media (min-width: 800px) {
+    .expertise-grid { 
+        grid-template-columns: repeat(2, 1fr); /* Forces exactly 2 columns on desktop */
+        gap: 2rem; /* Adds slightly more breathing room between the 4 blocks */
+        align-items: stretch; /* Forces all blocks in a row to be the exact same height */
+    }
+}
+
+.expertise-block { background: var(--bg-secondary); border: 1px solid var(--border); padding: 2.5rem 2rem; border-radius: 6px; transition: transform 0.3s ease, border-color 0.3s ease; }
+.expertise-block:hover { transform: translateY(-3px); border-color: var(--accent); }
+.skill-category { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text-primary); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+.skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.skill-list li { font-size: 0.9rem; color: var(--text-secondary); position: relative; padding-left: 1.25rem; }
+.skill-list li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+.doc-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.doc-link { font-size: 0.95rem; color: var(--text-secondary); text-decoration: none; border-bottom: 1px solid transparent; display: inline-block; width: fit-content; }
+.doc-link:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
+
+/* --- Professional Contact Section (Fixed & Tightened) --- */
+.contact-section { padding: 4rem 0 2rem 0; border-top: 1px solid var(--border); margin-top: 4rem; }
+.contact-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; padding-bottom: 2rem; }
+.eyebrow { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin-bottom: 0.5rem; }
+.contact-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.contact-meta { font-size: 0.95rem; color: var(--text-secondary); max-width: 90%; line-height: 1.5; }
+.contact-channels { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.channel-row { display: grid; grid-template-columns: 85px 1fr; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.channel-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); font-weight: 500; }
+.channel-link { font-size: 0.85rem; color: var(--text-primary); text-decoration: none; }
+.channel-link:hover { color: var(--accent); }
+.footer-bottom { display: flex; justify-content: space-between; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.copyright { font-size: 0.75rem; color: var(--text-secondary); }
+
+@media (min-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr 1.5fr; align-items: flex-start; }
+    .contact-channels { border-top: none; }
+}
+
+/* --- Utilities --- */
+.theme-btn { position: fixed; bottom: 2rem; left: 2rem; background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-primary); width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1100; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+.theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+.theme-btn .icon { display: none; }
+.theme-btn .icon.active { display: block; }
+
+.hidden { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.show { opacity: 1; transform: translateY(0); }
